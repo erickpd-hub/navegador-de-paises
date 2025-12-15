@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&family=Outfit:wght@500;800&display=swap');
+
+:root {
+  --bg-color: #202020;
+  --element-bg: #2b2b2b;
+  --text-color: #f2f2f2;
+  --input-color: #f2f2f2;
+  --shadow: 0 0 7px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* View Transition for Theme Switch (Top to Bottom Wipe) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1s;
+  /* Slower for fluidity */
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
+}
+
+::view-transition-new(root) {
+  /* Premium fluid easing */
+  animation: wipeDown 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 1;
+}
+
+@keyframes wipeDown {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+body.light-mode {
+  --bg-color: #fafafa;
+  --element-bg: #ffffff;
+  --text-color: #111517;
+  --input-color: #858585;
+  --shadow: 0 0 7px 2px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+.app-header {
+  background-color: var(--element-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem 5%;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  /* Google Sans alternative */
+  font-size: 2.5rem;
+  /* Much larger as requested */
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* Adds a bit of premium feel to uppercase */
+}
+
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Navigation Button Style */
+.nav-btn {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text-color);
+  background: linear-gradient(to right, white 50%, var(--element-bg) 50%);
+  background-size: 210% 100%;
+  background-position: 100% 0;
+  border: none !important;
+  outline: none !important;
+  background-repeat: no-repeat;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background-position: 0 0;
+  color: black;
+  /* Dark text on white background */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.light-mode .nav-btn {
+  background: linear-gradient(to right, black 50%, var(--element-bg) 50%);
+  background-size: 210% 100%;
+  background-position: 100% 0;
+}
+
+.light-mode .nav-btn:hover {
+  background-position: 0 0;
+  color: white;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  /* transform removed as requested */
+}
+
+.theme-icon {
+  animation: rotateIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes rotateIn {
+  from {
+    transform: rotate(-180deg) scale(0.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
